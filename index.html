@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vukindranadh | Software Developer Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #080e1c;
+    color: #f8fafc;
+    line-height: 1.7;
+}
+
+:root {
+    --blue: #38bdf8;
+    --muted: #94a3b8;
+    --card: #111c30;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 9%;
+    background: rgba(8,14,28,.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.logo span, .highlight {
+    color: var(--blue);
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+section {
+    padding: 90px 10%;
+}
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(circle at 85% 40%, #123454 0%, transparent 35%);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.tag {
+    color: var(--blue);
+    border: 1px solid #164e63;
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.hero h2 {
+    font-size: 23px;
+    color: #cbd5e1;
+    margin-top: 15px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin-top: 20px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 23px;
+    background: var(--blue);
+    color: #06111f;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #38bdf833;
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid #334155;
+}
+
+.heading {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.about-text {
+    color: #cbd5e1;
+    max-width: 850px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid #24334b;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.skill {
+    background: #132b43;
+    color: #7dd3fc;
+    padding: 11px 18px;
+    border: 1px solid #164e63;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.year {
+    color: var(--blue);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.project {
+    border-left: 3px solid var(--blue);
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.project-tags span {
+    color: #7dd3fc;
+    background: #132b43;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.contact {
+    text-align: center;
+    background: radial-gradient(circle, #102b45, #080e1c 70%);
+}
+
+.contact p {
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #24334b;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.reveal {
+    animation: appear 1s ease both;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(25px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:750px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a { margin: 0; }
+
+    section { padding: 65px 7%; }
+
+    .hero { min-height: 75vh; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">V<span>.</span> PORTFOLIO</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content reveal">
+
+        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>Gadde Vukindranadh<br>
+        <span class="highlight">Chowdary.</span></h1>
+
+        <h2>Computer Science Engineering Student</h2>
+
+        <p>
+        Aspiring Software Developer with an interest in
+        Python, Web Development and Artificial Intelligence.
+        Passionate about learning modern technologies and
+        building practical solutions.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn">Explore Projects ↗</a>
+
+            <a href="resume.pdf" download class="btn btn-outline">
+                Download Resume ↓
+            </a>
+        </div>
+
+        <div class="buttons">
+            <a class="btn btn-outline"
+            href="https://www.linkedin.com/in/gaddevukindranadh-nadh-0977592a0"
+            target="_blank">LinkedIn ↗</a>
+
+            <a class="btn btn-outline"
+            href="https://github.com/gaddevukindranadh-AIML"
+            target="_blank">GitHub ↗</a>
+
+            <a class="btn btn-outline"
+            href="mailto:gaddevukindranadh@gmail.com">
+            Gmail ↗</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="heading">About <span class="highlight">Me</span></h2>
+    <p class="subtitle">A little introduction</p>
+
+    <p class="about-text">
+    I am pursuing a Bachelor of Technology in Computer Science
+    Engineering at Sri Mittipalli College of Engineering
+    (2023–2027).
+
+    I have a foundation in Python programming, basic Java,
+    HTML, CSS and modern frontend technologies.
+
+    I enjoy problem-solving, collaborating with teams and
+    continuously improving my technical knowledge.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="heading">Technical <span class="highlight">Skills</span></h2>
+    <p class="subtitle">Technologies and tools I work with</p>
+
+    <div class="skills">
+        <span class="skill">Python</span>
+        <span class="skill">Java (Basics)</span>
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
+        <span class="skill">ReactJS</span>
+        <span class="skill">Angular</span>
+        <span class="skill">Excel</span>
+        <span class="skill">n8n</span>
+        <span class="skill">VS Code</span>
+        <span class="skill">Google Colab</span>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="heading">My <span class="highlight">Education</span></h2>
+    <p class="subtitle">Academic background</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>B.Tech - CSE</h3>
+            <p>Sri Mittipalli College of Engineering</p>
+            <div class="year">2023 – 2027 | 70%</div>
+        </div>
+
+        <div class="card">
+            <h3>Intermediate</h3>
+            <p>Nagarjuna Junior College</p>
+            <div class="year">2021 – 2023 | 67%</div>
+        </div>
+
+        <div class="card">
+            <h3>SSC</h3>
+            <p>Nagarjuna EM High School</p>
+            <div class="year">2020 – 2021 | 99%</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="heading">Featured <span class="highlight">Project</span></h2>
+    <p class="subtitle">My practical development experience</p>
+
+    <div class="card project">
+        <h3>AI-Powered Email Automation</h3>
+
+        <p>
+        Developed an AI-powered email automation system using
+        n8n workflows to automate email processing, analysis
+        and response generation.
+
+        Integrated AI services with email platforms to classify
+        messages and generate intelligent replies, streamlining
+        communication workflows.
+        </p>
+
+        <div class="project-tags">
+            <span>Artificial Intelligence</span>
+            <span>n8n</span>
+            <span>Email Automation</span>
+            <span>Workflow Automation</span>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+    <h2 class="heading">My <span class="highlight">Certifications</span></h2>
+    <p class="subtitle">Courses and certifications</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>IBM</h3>
+            <p>Turn Ideas into Prototypes with Vibe Coding</p>
+        </div>
+
+        <div class="card">
+            <h3>Simplilearn</h3>
+            <p>Machine Learning Using Python</p>
+        </div>
+
+        <div class="card">
+            <h3>Cisco Networking Academy</h3>
+            <p>Python Essentials 1</p>
+        </div>
+
+        <div class="card">
+            <h3>Infosys Springboard</h3>
+            <p>Python Programming - 04</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="heading">Let's <span class="highlight">Connect</span></h2>
+
+    <p>
+    Interested in opportunities, collaboration and learning.
+    Feel free to contact me.
+    </p>
+
+    <div class="buttons" style="justify-content:center">
+
+        <a class="btn"
+        href="mailto:gaddevukindranadh@gmail.com">
+        ✉ Gmail
+        </a>
+
+        <a class="btn btn-outline"
+        href="https://www.linkedin.com/in/gaddevukindranadh-nadh-0977592a0"
+        target="_blank">
+        LinkedIn
+        </a>
+
+        <a class="btn btn-outline"
+        href="https://github.com/gaddevukindranadh-AIML"
+        target="_blank">
+        GitHub
+        </a>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Gadde Vukindranadh Chowdary</p>
+    <p>Designed & Developed with HTML and CSS</p>
+</footer>
+
+</body>
+</html>
